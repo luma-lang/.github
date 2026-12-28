@@ -20,5 +20,6 @@ println(total);
 - [luma](https://github.com/luma-lang/luma) contains the compiler, command-line tools and language server. Browse the [examples](https://github.com/luma-lang/luma/tree/main/examples) for scripts, servers and firmware.
 - [library](https://github.com/luma-lang/library) contains packages you can install in a Luma project. Each package documents its supported platforms and dependencies.
 - [luma-vscode](https://github.com/luma-lang/luma-vscode) adds highlighting, diagnostics, formatting and build commands to Visual Studio Code.
+- [website](https://github.com/luma-lang/website) contains the [Luma website](https://luma.mindhas403.dev) and its guides. The compiler repository supplies the language reference.
 
 If you find a bug, open an issue in the relevant repository with a small example, your operating system and the output of `luma -V`.
