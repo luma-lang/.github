@@ -1,0 +1,54 @@
+name: Organization profile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s pr-review
+      - run: python3 -m json.tool pr-review/ruleset.json >/dev/null
+      - run: test -s profile/README.md
+
+  review:
+    name: PR preview and Copilot review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: luma-lang/.github/pr-review@0d3897c465dc7f14b2f5923a3707c800a33a44b8
+
+  ready:
+    name: Ready for human review
+    if: always() && github.event_name == 'pull_request'
+    needs: [review, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require all checks for this revision
+        env:
+          PASSED: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+        run: |
+          if [[ "$PASSED" != true ]]; then
+            echo "Review or tests incomplete. Inspect the failed jobs before requesting approval." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Checks passed. Read the Copilot findings and review the diff before approving." >> "$GITHUB_STEP_SUMMARY"

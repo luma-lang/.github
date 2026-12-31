@@ -1,10 +1,12 @@
 # Luma
 
-Luma is a systems programming language with TypeScript-style syntax. You can run a single file as a script, compile a native program for Linux, macOS or Windows, or build firmware.
-
 [Install Luma](https://luma-lang.org/learn/get-started/) · [Language tour](https://luma-lang.org/learn/tour/) · [Reference](https://luma-lang.org/learn/reference/)
 
-Save this as `scores.lm` and run `luma scores.lm`.
+Luma is a systems programming language with TypeScript-style syntax. Run a
+single file as a script, build a native executable for Linux, macOS or
+Windows, or write firmware.
+
+Save this as `scores.lm` and run `luma scores.lm`. It prints `39`.
 
 ```ts
 const scores = [12, 8, 15, 4];
@@ -17,9 +19,13 @@ println(total);
 
 ## Projects
 
-- [luma](https://github.com/luma-lang/luma) contains the compiler, command-line tools and language server. Browse the [examples](https://github.com/luma-lang/luma/tree/main/examples) for scripts, servers and firmware.
-- [library](https://github.com/luma-lang/library) contains packages you can install in a Luma project. Each package documents its supported platforms and dependencies.
-- [luma-vscode](https://github.com/luma-lang/luma-vscode) adds highlighting, diagnostics, formatting and build commands to Visual Studio Code.
-- [website](https://github.com/luma-lang/website) contains the [Luma website](https://luma-lang.org) and its guides. The compiler repository supplies the language reference.
+- [Luma](https://github.com/luma-lang/luma) includes the compiler, command-line tools, language server and [examples](https://github.com/luma-lang/luma/tree/main/examples).
+- [Libraries](https://github.com/luma-lang/library) cover JSON, networking, SQLite and PostgreSQL.
+- [Lumora](https://github.com/luma-lang/lumora) is a web framework with routing and middleware.
+- [Luma for VS Code](https://github.com/luma-lang/luma-vscode) adds completions, diagnostics, formatting and test commands.
+- [Website](https://github.com/luma-lang/website) is the source for [luma-lang.org](https://luma-lang.org/) and its guides.
 
-If you find a bug, open an issue in the relevant repository with a small example, your operating system and the output of `luma -V`.
+## Contributing
+
+Open an issue or pull request in the relevant repository. For bugs, include
+a small example, your operating system and the output of `luma -V`.
